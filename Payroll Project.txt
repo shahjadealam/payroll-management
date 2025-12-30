@@ -1,0 +1,71 @@
+Create Java Springboot project with any RDBMS. Try to complete as much as you can.
+
+
+1. Register
+	i. A user can register as an employer by providing following details
+
+		> Organization name : (mandatory)
+		> Org registration number : (mandatory, must 16 characters long)
+		> organization address details : address must include 
+			- address line 1
+			- city
+			- state
+			- country
+			- pincode
+
+		> name of employer : (mandatory)
+		> employer identity details : (mandatory, any one) 
+			- adhaar number
+			- Passport number
+		> contact details (mandatory)
+			- mobile number (correct format)
+			- email id (correct format)
+		> Employer Bank Details (mandatory)
+			- Bank Name 
+			- Branch
+			- Account Type : CURRENT/SAVING
+			- IFSC Code : 
+
+2. Login using JWT based Authentication
+
+3. Manage Employees
+	i. Add Employee 
+		Employer can add employee by providing following details
+		> Employee Name : (mandatory)
+		> Employee Identity details : mandatory (any one)
+			- adhaar number
+			- Passport number
+		  Employee should upload the document files (mandatory)	
+		> Employee Bank Details
+			- Bank Name
+			- Branch
+			- Account Number
+			- Account Type : CURRENT/SAVING
+			- IFSC Code : 
+	ii. View list of Employees
+
+	iii. Search Employees 
+		> by identity details
+		> by Account Number
+		
+		
+3. Manage Attendance
+	i. Add Leaves for each employee
+				
+4. Manage Salary Payents
+	i. Create salary contract
+		> Base Salary
+		> Allowed leaves are 2 per month
+		> Bonus every 3 months
+			Bonus calculation logic :  
+				Find list of employees taking least number of leaves > 
+				From these employees identify top 3 employees who have served for longest in company
+				 
+				 
+	ii. Pay Salary
+		> compute salary based on leaves
+		> Make deductions
+
+
+
+

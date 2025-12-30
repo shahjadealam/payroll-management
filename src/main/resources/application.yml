@@ -1,0 +1,54 @@
+# Server Configuration
+server:
+  port: 8080
+
+# Database Configuration (PostgreSQL)
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payroll
+    username: postgres
+    password: admin
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+
+# Spring Redis Cache
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 6000
+  cache:
+    type: redis
+
+  # JPA/Hibernate Configuration
+  jpa:
+    hibernate:
+      ddl-auto: update  # Auto-create/drop tables (dev only; use 'validate' in prod)
+    show-sql: true  # Log SQL for debugging
+
+  # Multipart/File Upload (for employee documents)
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 50MB
+
+# JWT Configuration
+jwt:
+  secret: your-secret-jwt-key-change-in-prod  # Replace with a strong key
+  expiration: 86400000  # 24 hours in ms
+
+# Alternative: H2 In-Memory DB for Quick Testing (uncomment and comment out PostgreSQL)
+# spring:
+#   datasource:
+#     url: jdbc:h2:mem:testdb
+#     username: sa
+#     password:
+#     driver-class-name: org.h2.Driver
+#   jpa:
+#     hibernate:
+#       ddl-auto: create-drop
+#   h2:
+#     console:
+#       enabled: true  # Access at http://localhost:8080/h2-console
