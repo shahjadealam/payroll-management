@@ -4,6 +4,8 @@ server:
 
 # Database Configuration (PostgreSQL)
 spring:
+  application:
+    name: payroll-management
   datasource:
     url: jdbc:postgresql://localhost:5432/payroll
     username: postgres
@@ -38,6 +40,20 @@ spring:
 jwt:
   secret: your-secret-jwt-key-change-in-prod  # Replace with a strong key
   expiration: 86400000  # 24 hours in ms
+
+# Tracing
+management:
+  tracing:
+    enabled: true
+    sampling:
+      probability: 1.0
+    propagation:
+      type: b3_multi
+logging:
+  include-application-name: false
+  pattern:
+    correlation: ""
+    level: "%5p [${spring.application.name:-},traceId=%X{traceId:-},spanId=%X{spanId:-}]"
 
 # Alternative: H2 In-Memory DB for Quick Testing (uncomment and comment out PostgreSQL)
 # spring:

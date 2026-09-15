@@ -94,6 +94,7 @@ public class EmployeeServiceImpl {
 
     @Cacheable(value = "employeeById", key = "#id")
     public EmployeeResponseDto getById(Long id){
+        log.info("Get Employee details by Id {}", id);
         return EmployeeResponseDto.mapEntityToEmployeeResponse(employeeRepository.findById(id).get());
     }
     @Cacheable(value = "employeeList")
